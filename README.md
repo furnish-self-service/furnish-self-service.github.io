@@ -13,3 +13,9 @@ python3 -m http.server -d dist
 ```
 
 The screenshots are made with `docs/screenshots/run.sh` in the furnish repository.
+
+## Publishing a stable release
+
+After Furnish publishes a stable release, add its version and tag at the top of `versions.json`. Move the `(stable)` label to the new entry and keep earlier versions available. The first entry sets the homepage version, installation commands and default documentation. The daily build refreshes the listed references only.
+
+After the Website workflow deploys, check the [homepage](https://furnish-self-service.github.io/), its download links and the [default docs](https://furnish-self-service.github.io/docs/) against the [latest release](https://github.com/furnish-self-service/furnish/releases/latest).
