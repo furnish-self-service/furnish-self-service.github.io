@@ -55,3 +55,12 @@ test('verification detects a stale badge, installer, redirect or selected guide'
     assert.throws(() => verifyPages('0.5.0', ...stale));
   }
 });
+
+test('a documentation revision can update the current guides without pinning the next release', () => {
+  const pins = [{ name: '0.4.0', ref: 'reviewed-commit' }];
+  const current = versionsFor('0.4.0', [], pins);
+  assert.deepEqual(current[0], { name: '0.4.0', ref: 'reviewed-commit', label: '0.4.0 (stable)' });
+  const next = versionsFor('0.5.0', [], pins);
+  assert.deepEqual(next[0], { name: '0.5.0', ref: 'v0.5.0', label: '0.5.0 (stable)' });
+  assert.equal(next[1].ref, 'reviewed-commit');
+});

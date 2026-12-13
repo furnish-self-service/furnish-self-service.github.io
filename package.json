@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test releases.test.mjs"
+    "test": "node --test releases.test.mjs links.test.mjs"
   },
   "dependencies": {
     "marked": "18.2.0"

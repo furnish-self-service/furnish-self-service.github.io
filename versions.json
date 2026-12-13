@@ -1,4 +1,5 @@
 [
+  {"name": "0.4.0", "ref": "e0b263355f2c2200c9b7285a580a02c76cba1d09"},
   {"name": "0.2.0", "ref": "2fa057e0a2213346e1b3673bfffb2dd05e2adfa2"},
   {"name": "alpha", "label": "alpha (main branch)", "ref": "main"}
 ]

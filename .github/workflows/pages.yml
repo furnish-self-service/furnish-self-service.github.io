@@ -24,6 +24,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      VALE_REF: e0b263355f2c2200c9b7285a580a02c76cba1d09
     outputs:
       version: ${{ steps.plan.outputs.version }}
     steps:
@@ -37,12 +39,12 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           EXPECTED_VERSION: ${{ inputs.expected_version }}
         run: node prepare.mjs ${{ github.event.schedule == '7,22,37,52 * * * *' && '--poll' || '' }}
-      - name: Check out the selected guides and build
+      - name: Test release selection and check out the guides
         if: steps.plan.outputs.version
         run: |
           npm ci
           npm test
-          jq -r '.versions[].ref' furnish/site.json | while read -r ref; do
+          jq -r --arg vale "$VALE_REF" '[.versions[].ref, $vale] | unique[]' furnish/site.json | while read -r ref; do
             dir="furnish/$ref"
             git init -q "$dir"
             case "$ref" in
@@ -52,7 +54,12 @@ jobs:
             git -C "$dir" fetch -q --depth 1 https://github.com/furnish-self-service/furnish.git "$ref"
             git -C "$dir" checkout -q --detach FETCH_HEAD
           done
-          npm run build -- furnish/site.json
+      - name: Check the homepage and guide template with Vale
+        if: steps.plan.outputs.version
+        run: bash "furnish/$VALE_REF/scripts/check-prose.sh" README.md src/*.html
+      - name: Render and validate downloads
+        if: steps.plan.outputs.version
+        run: npm run build -- furnish/site.json
       - uses: actions/upload-pages-artifact@v5
         if: steps.plan.outputs.version && github.event_name != 'pull_request'
         with:

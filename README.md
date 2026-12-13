@@ -1,10 +1,10 @@
 # furnish-self-service.github.io
 
-The furnish website: the homepage and the docs of each furnish version, at <https://furnish-self-service.github.io/>.
+The Furnish homepage and versioned documentation are published at <https://furnish-self-service.github.io/>.
 
 - `src/index.html`: the homepage. `src/docs.html`: the docs page template.
-- `assets/`: styles (furnish's own design tokens), the Bricolage Grotesque font, the logo [Lucide](https://lucide.dev) icons (ISC) and system logos from [Simple Icons](https://simpleicons.org) (CC0; the Windows logo is drawn). `<icon name="…" />` in the HTML inlines `assets/icons/<name>.svg`.
-- The docs and screenshots live in the furnish repository (`docs/site/`), so they change with the code. The build discovers the releases on GitHub. `versions.json` holds editorial pins for older guides and the alpha checkout. Pages may declare a sidebar group and a previous page slug in their front matter. The previous slug preserves section bookmarks when splitting a guide.
+- `assets/`: styles (Furnish design tokens), the Bricolage Grotesque font, the logo, [Lucide](https://lucide.dev) icons (ISC) and system logos from [Simple Icons](https://simpleicons.org) (CC0). The Windows logo is drawn separately. `<icon name="…" />` in the HTML inlines `assets/icons/<name>.svg`.
+- The docs and screenshots live in the Furnish repository (`docs/site/`), so they change with the code. The build discovers the releases on GitHub. `versions.json` holds reviewed revisions of the guides and the alpha checkout. Pages may declare a sidebar group and a previous page slug in their front matter. The previous slug preserves section bookmarks when splitting a guide.
 
 ```sh
 npm ci
@@ -16,7 +16,13 @@ FURNISH_main=../furnish npm run build -- furnish/site.json
 python3 -m http.server -d dist
 ```
 
-The screenshots are made with `docs/screenshots/run.sh` in the furnish repository.
+The screenshots are made with `docs/screenshots/run.sh` in the Furnish repository.
+
+## Editing the website
+
+Use the [Furnish writing guide](https://github.com/furnish-self-service/furnish/blob/main/docs/writing.md) for product terms, audience research and examples. The Website workflow pins the Vale script and rules to the reviewed Furnish commit in `VALE_REF`, independently of the alpha guides. To reproduce the check locally, set `VALE_REF` to that SHA, check it out in `furnish/$VALE_REF` and run `bash "furnish/$VALE_REF/scripts/check-prose.sh" README.md src/*.html`. Update the pin when adopting changes to the writing rules.
+
+To publish a documentation correction between releases, add the released version and the reviewed commit SHA to `versions.json`. Check the guide against that release. A documentation pin changes only that version’s guide source and screenshots. GitHub still selects the current release and its downloads.
 
 ## Publishing a stable release
 
