@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>furnish: the uncomplicated self-service app for big and small organizations</title>
-  <meta name="description" content="A self-service app catalog for Windows, macOS and Linux that uses the systems you already run: a git server for the catalog, and in larger organizations your device management, sign-in, load balancer and log system." />
+  <title>Furnish · Self-service software for Windows, macOS and Linux</title>
+  <meta name="description" content="Publish approved apps in Git. Give users a self-service catalog for Windows, macOS and Linux, with device policy, single sign-on and installation reports for IT." />
   {{preview}}
   <link rel="stylesheet" href="assets/site.css" />
   <link rel="stylesheet" href="assets/home.css" />
@@ -14,9 +14,9 @@
     <div class="topbar-inner">
       <a class="wordmark" href="./"><img src="assets/logo.svg" alt="" />furnish</a>
       <nav aria-label="Site">
-        <a href="#fit"><icon name="server" /><span>How it fits</span></a>
-        <a href="#small"><icon name="house" /><span>Small teams</span></a>
-        <a href="#large"><icon name="building-2" /><span>Large organizations</span></a>
+        <a href="#fit"><icon name="server" /><span>How it works</span></a>
+        <a href="#small"><icon name="house" /><span>Team setup</span></a>
+        <a href="#large"><icon name="building-2" /><span>IT deployment</span></a>
         <a href="docs/"><icon name="book-open" /><span>Docs</span></a>
         <a href="https://github.com/furnish-self-service/furnish"><icon name="terminal" /><span>Source</span></a>
       </nav>
@@ -27,21 +27,19 @@
     <section class="hero">
       <div class="hero-text">
         <p class="status"><icon name="sparkles" /><a href="https://github.com/furnish-self-service/furnish/releases/tag/v{{stable-version}}">Version {{stable-version}}</a></p>
-        <h1>The uncomplicated self-service app for big and small organizations</h1>
+        <h1>A self-service app catalog for your team</h1>
         <nav class="platforms" aria-label="Install instructions">
           <a href="#install" data-tab="t-win"><icon name="windows" />Windows</a>
           <a href="#install" data-tab="t-mac"><icon name="apple" />macOS</a>
           <a href="#install" data-tab="t-linux"><icon name="linux" />Linux</a>
         </nav>
         <p class="lead">
-          People install the apps you approved with one click, and furnish keeps them updated with each system's own
-          package manager. The catalog is a git repository on your git server. Larger organizations connect the
-          systems they already operate: device management, sign-in, the load balancer and the log system.
+          Publish approved apps in Git. Your team can preview changes, install software and get updates
+          from one catalog. On managed devices, IT controls which apps users can install without local admin rights.
         </p>
         <div class="cta">
           <a class="button primary" href="#install"><icon name="download" />Install Furnish</a>
-          <a class="button secondary" href="#small"><icon name="house" />Small teams</a>
-          <a class="button secondary" href="#large"><icon name="building-2" />Large organizations</a>
+          <a class="button secondary" href="#large"><icon name="building-2" />IT deployment</a>
         </div>
       </div>
       <figure class="window hero-shot">
@@ -49,120 +47,120 @@
           <source srcset="images/discover-dark-mobile.webp" media="(max-width: 40rem) and (prefers-color-scheme: dark)" />
           <source srcset="images/discover-mobile.webp" media="(max-width: 40rem)" />
           <source srcset="images/discover-dark.webp" media="(prefers-color-scheme: dark)" />
-          <img data-picture src="images/discover.webp" width="2360" height="1520" alt="The furnish app: a Discover page with apps recommended for office work above the full catalog of the example collection." />
+          <img data-picture src="images/discover.webp" width="2360" height="1520" alt="Discover shows recommended office apps above the full catalog." />
         </picture>
       </figure>
     </section>
 
     <section id="fit" class="fit">
       <div class="section-head">
-        <h2>It runs on the systems you already have</h2>
-        <p>furnish brings no server of its own. Each computer pulls the catalog from git and installs with the system's package manager. Choose your size to see which of your systems furnish uses.</p>
+        <h2>How Furnish delivers apps</h2>
+        <p>Each device syncs a catalog from Git. Furnish runs the installation locally using a package manager or an installer you provide. Choose a deployment model to see which services you need.</p>
       </div>
-      <div class="sizes" role="radiogroup" aria-label="Organization size">
-        <input type="radio" name="size" id="size-small" checked /><label for="size-small"><icon name="house" />Small team</label>
-        <input type="radio" name="size" id="size-large" /><label for="size-large"><icon name="building-2" />Large organization</label>
+      <div class="sizes" role="radiogroup" aria-label="Deployment model">
+        <input type="radio" name="size" id="size-small" checked /><label for="size-small"><icon name="house" />Self-managed</label>
+        <input type="radio" name="size" id="size-large" /><label for="size-large"><icon name="building-2" />IT-managed</label>
       </div>
       <div class="map">
         <div class="core">
           <img src="assets/logo.svg" alt="" />
-          <p><strong>furnish</strong> on every computer</p>
-          <p class="core-note">a desktop app and a command, no central server</p>
+          <p><strong>Furnish</strong> on each device</p>
+          <p class="core-note">Desktop app and command-line interface</p>
         </div>
         <article class="node both left">
-          <h3><icon name="git-branch" />Your git server</h3>
-          <p>GitHub, GitLab, Gitea, Forgejo or any other git server, with public or private repositories. One repository is the catalog.</p>
+          <h3><icon name="git-branch" />Git repository</h3>
+          <p>Keep app definitions in a public or private repository on GitHub, GitLab, Gitea, Forgejo or your own Git server.</p>
         </article>
         <article class="node both left">
-          <h3><icon name="package" />The systems' package managers</h3>
-          <p>winget on Windows, Homebrew on macOS and the system's package manager on Linux, plus installer files you keep in the repository.</p>
+          <h3><icon name="package" />Package managers</h3>
+          <p>Use WinGet on Windows, Homebrew on macOS or your Linux package manager. You can also distribute installer files.</p>
         </article>
         <article class="node large-only left">
           <h3><icon name="shield-check" />Device management</h3>
-          <p>A policy from Intune, Group Policy or your MDM decides which collections people get and locks settings.</p>
-          <span class="tier">Large organizations</span>
+          <p>Use Intune, Group Policy or your MDM platform to assign collections and lock settings.</p>
+          <span class="tier">Optional</span>
         </article>
         <article class="node large-only right">
           <h3><icon name="key-round" />Single sign-on</h3>
-          <p>Your identity provider, such as Entra ID, Keycloak or Authentik. People sign in with their organization account.</p>
-          <span class="tier">Large organizations</span>
+          <p>Users sign in with their work account through an identity provider such as Entra ID, Keycloak or Authentik.</p>
+          <span class="tier">Optional</span>
         </article>
         <article class="node large-only right">
-          <h3><icon name="network" />Load balancer or reverse proxy</h3>
-          <p>A furnish address behind Caddy, nginx, Traefik, Envoy or HAProxy, with tested configurations. Your git server stays internal.</p>
-          <span class="tier">Large organizations</span>
+          <h3><icon name="network" />Reverse proxy</h3>
+          <p>Publish a Furnish endpoint through Caddy, nginx, Traefik, Envoy or HAProxy. Keep GitLab on your internal network.</p>
+          <span class="tier">Optional</span>
         </article>
         <article class="node large-only right">
-          <h3><icon name="scroll-text" />Log system</h3>
-          <p>Reports arrive as OpenTelemetry logs in the log system you already run. A Grafana dashboard comes with it.</p>
-          <span class="tier">Large organizations</span>
+          <h3><icon name="scroll-text" />Installation reports</h3>
+          <p>Forward OpenTelemetry logs to your logging platform or use the included Grafana dashboard.</p>
+          <span class="tier">Optional</span>
         </article>
       </div>
-      <p class="map-note small-note">A small team needs a git repository and furnish on each computer. People who are administrators of their computers install what they need; updates arrive by themselves.</p>
-      <p class="map-note large-note">A large organization adds what it already operates: rules from device management, sign-in from its identity provider, a proxy behind its load balancer and reports into its log system.</p>
+      <p class="map-note small-note">For a team that manages its own devices, start with a Git repository and the Furnish app. Users approve system changes with their own administrator credentials.</p>
+      <p class="map-note large-note">For managed devices, deploy the policy and privileged service first. Add single sign-on for remote access and enable reporting when you need installation data.</p>
     </section>
 
     <section id="small" class="path small">
       <div class="section-head">
-        <p class="eyebrow"><icon name="house" />Small teams</p>
-        <h2>Running in an afternoon</h2>
-        <p>For a team whose people manage their own computers. There is nothing to host and no directory to connect.</p>
+        <p class="eyebrow"><icon name="house" />Team setup</p>
+        <h2>Publish your first app catalog</h2>
+        <p>If your team manages its own devices, you can share a catalog directly from Git. Each repository you connect to Furnish is a collection.</p>
       </div>
       <div class="path-grid">
         <ol class="setup">
           <li>
-            <h3>Put your apps in a git repository</h3>
-            <p>One short file per app says which package to install on which system. Start from the <a href="https://github.com/furnish-self-service/self-service-example">example collection</a> with ten real apps.</p>
+            <h3>Create a collection</h3>
+            <p>Copy the <a href="https://github.com/furnish-self-service/self-service-example">example collection</a> into your own repository. Edit one YAML file per app to specify the package for each operating system.</p>
           </li>
           <li>
-            <h3>Install furnish on each computer</h3>
-            <p>The download for Windows, Homebrew on macOS, the signed package repository on Linux. <a href="#install">Install instructions</a></p>
+            <h3>Install Furnish</h3>
+            <p>Choose the <a href="#install">installer for your platform</a>. Use the MSI on Windows, the disk image or Homebrew on macOS, or the signed package repository on Linux.</p>
           </li>
           <li>
-            <h3>Add the repository</h3>
-            <p>Paste its URL on the Collections page, or run <code>furnish collection add &lt;url&gt;</code>. From then on, furnish picks up new apps and updates by itself.</p>
+            <h3>Connect to the catalog</h3>
+            <p>In <strong>Collections</strong>, add your repository’s Git URL. Open <strong>Discover</strong>, select an app and review <strong>Steps</strong> before choosing <strong>Install</strong>.</p>
           </li>
         </ol>
         <figure class="window"><img src="images/private-collection.webp" width="2360" height="1520" loading="lazy" alt="The Collections page with the form for adding a collection, including the login fields for a private repository." /></figure>
       </div>
       <ul class="extras">
-        <li><icon name="file-check" /><span><code>furnish check</code> in your repository's CI finds broken app files before anyone installs them.</span></li>
-        <li><icon name="history" /><span>When an install fails, furnish offers the version that last worked.</span></li>
-        <li><icon name="languages" /><span>The app follows the system's language: English, German, French, Spanish, Italian, Polish, Portuguese or Dutch.</span></li>
+        <li><icon name="file-check" /><span>Run <code>furnish check</code> in CI to catch invalid app definitions before publishing.</span></li>
+        <li><icon name="history" /><span>Use a branch for testing and a release tag to control when users receive a catalog change.</span></li>
+        <li><icon name="languages" /><span>Translate app descriptions and setup questions for the languages your team uses.</span></li>
       </ul>
     </section>
 
     <section id="large" class="path large">
       <div class="section-head">
-        <p class="eyebrow"><icon name="building-2" />Large organizations</p>
-        <h2>Rules your device management enforces, reports your log system keeps</h2>
-        <p>furnish uses your device management, identity provider, load balancer and log system, so it fits the processes you already have for compliance and operations.</p>
+        <p class="eyebrow"><icon name="building-2" />IT deployment</p>
+        <h2>Offer approved apps without local admin rights</h2>
+        <p>Set the rules for software installation in device policy. Start with a pilot group, review installation reports and expand access as you verify each app.</p>
       </div>
 
       <div class="pillar">
         <div>
-          <h3><icon name="shield-check" />Enforce what people get</h3>
+          <h3><icon name="shield-check" />Delegate installation to standard users</h3>
           <ul>
-            <li>A policy from your device management presets collections people can't remove, answers their questions, locks settings and installs apps on first start.</li>
-            <li>People without administrator rights can install the apps of your preset collections through the furnish service. You choose who may.</li>
-            <li>Preset collections only accept changes signed with your keys.</li>
-            <li>Your organization's name, logo and color replace furnish's.</li>
+            <li>Distribute <a href="docs/{{stable-version}}/policies.html">device policy</a> to assign collections, lock settings and install selected apps once at first launch.</li>
+            <li>Authorize a group to install apps from preset collections through the <a href="docs/{{stable-version}}/service.html">privileged service</a>. Users keep their standard accounts.</li>
+            <li>Configure trusted SSH keys to require signed commits for preset collections.</li>
+            <li>Use your organization’s name, logo and colors so users recognize the catalog.</li>
           </ul>
         </div>
-        <figure class="window"><img src="images/branded.webp" width="2360" height="1520" loading="lazy" alt="furnish branded as Acme Apps, with an orange accent color and the organization's logo." /></figure>
+        <figure class="window"><img src="images/branded.webp" width="2360" height="1520" loading="lazy" alt="Furnish branded as Acme Apps, with an orange accent color and the organization's logo." /></figure>
       </div>
 
       <div class="pillar">
         <div>
-          <h3><icon name="sliders-horizontal" />Settings, not only apps</h3>
+          <h3><icon name="sliders-horizontal" />Deploy and maintain configuration</h3>
           <ul>
-            <li>An entry in the catalog can be a configuration: a VPN connection, registry values, Windows features or firewall rules. furnish includes Microsoft's DSC resources for them.</li>
-            <li>Your device management can install such entries on first start, and furnish shows whether they are still in place.</li>
-            <li>An entry says how to remove what it set up, so retiring a VPN profile reaches every computer.</li>
+            <li>Publish a VPN profile alongside its client. Declare the client as a dependency so it installs first.</li>
+            <li>Define a health check to detect configuration drift. Enable automatic repair for settings you want Furnish to restore.</li>
+            <li>To retire an app, <a href="docs/{{stable-version}}/policies.html#withdraw-an-installed-app">withdraw it through policy</a>. Furnish blocks new installs and checks ownership before removal. Deleting the catalog entry alone leaves installed copies in place.</li>
           </ul>
         </div>
         <div class="code-card">
-          <p class="file"><icon name="git-branch" />apps/acme-vpn.dsc.yaml, shortened</p>
+          <p class="file"><icon name="git-branch" />apps/acme-vpn.dsc.yaml · excerpt</p>
 <pre><code><span class="k">metadata:</span>
   <span class="k">furnish:</span>
     <span class="k">description:</span> <span class="s">Connection to the Acme company network</span>
@@ -182,15 +180,15 @@
 
       <div class="pillar">
         <div>
-          <h3><icon name="scroll-text" />Keep an audit trail</h3>
+          <h3><icon name="scroll-text" />Investigate failed installations</h3>
           <ul>
-            <li>furnish reports each install, update, uninstall and fallback with its outcome, the error, the device and the time. The proxy adds the user from the sign-in, so a computer can't report under someone else's name.</li>
-            <li>Reports are OpenTelemetry logs, so any log system that takes them can keep them. The included Grafana dashboard shows failures per app, the furnish versions in use and devices that stopped reporting.</li>
-            <li>Reports are off until you turn them on, and you can lock the choice. Works councils can review exactly what is sent.</li>
+            <li>Enable <a href="docs/{{stable-version}}/reports.html">installation reports</a> to see which app failed, on which device and when. The endpoint adds the signed-in user’s identity.</li>
+            <li>Send OpenTelemetry logs to your existing backend. The Grafana dashboard shows failures by app, installed Furnish versions and devices that stopped reporting.</li>
+            <li>Reporting is off by default. Review the event fields with your privacy team before collecting failures or enabling daily inventory.</li>
           </ul>
         </div>
         <div class="code-card report">
-          <p class="file"><icon name="scroll-text" />one report, as your log system receives it</p>
+          <p class="file"><icon name="scroll-text" />Example event from a failed VPN update</p>
 <pre><code>{
   <span class="k">"time"</span>: <span class="s">"2026-11-15T08:03:06Z"</span>, <span class="k">"severity"</span>: <span class="s">"ERROR"</span>,
   <span class="k">"body"</span>: <span class="s">"update acme-it/vpn failed"</span>,
@@ -206,56 +204,56 @@
 
       <div class="pillar">
         <div>
-          <h3><icon name="network" />Handle many computers</h3>
+          <h3><icon name="network" />Deploy across your fleet</h3>
           <ul>
-            <li>There is no catalog server to scale: every computer pulls from git, so your git server, or a mirror of it, carries the load.</li>
-            <li>Computers download only what they use.</li>
-            <li>A furnish address such as furnish.myorg.tld behind your load balancer replaces the VPN. People sign in with their organization account, and your git server stays internal.</li>
-            <li>A link in an onboarding e-mail sets furnish up for your organization, including first apps such as the VPN client.</li>
+            <li>Use <a href="docs/{{stable-version}}/collection-updates.html">release tags</a> to control which catalog revision devices sync from your Git server or a mirror.</li>
+            <li>Keep optional apps separate from centrally managed OS packages on <a href="docs/{{stable-version}}/nixos.html#externally-managed-workstations">NixOS workstations</a>.</li>
+            <li>Give remote users a single address such as <code>furnish.myorg.tld</code>. They can sign in and sync private collections without a VPN.</li>
+            <li>Include a <a href="docs/{{stable-version}}/sign-in.html#onboarding-links">setup link</a> in your onboarding email so new users can connect their devices.</li>
           </ul>
         </div>
-        <figure class="window"><img src="images/sign-in.webp" width="2360" height="1520" loading="lazy" alt="furnish asking the person to sign in to Acme again." /></figure>
+        <figure class="window"><img src="images/sign-in.webp" width="2360" height="1520" loading="lazy" alt="Furnish prompts the user to sign back in to Acme." /></figure>
       </div>
 
-      <p class="more">The <a href="docs/{{stable-version}}/admins.html">admin guide</a> covers the policy, the service and reports; the <a href="docs/{{stable-version}}/endpoint.html">endpoint setup</a> has the proxy configurations that CI tests.</p>
+      <p class="more">Follow the <a href="docs/{{stable-version}}/admins.html">IT deployment guide</a> to pilot a rollout or <a href="docs/{{stable-version}}/endpoint.html">configure the endpoint</a> for private access and reporting.</p>
     </section>
 
     <section id="people" class="people">
       <div class="section-head">
-        <h2>For the people using it</h2>
-        <p>People find the apps you approved, see what installing one will do, and get on with their work while furnish installs and updates in the background.</p>
+        <h2>Find and install the apps you need</h2>
+        <p>Open <strong>Discover</strong> to browse your catalog. Search by app name, filter by category or start with recommendations for your role.</p>
       </div>
       <div class="features">
       <article class="feature wide">
         <div>
-          <h3><icon name="list-checks" />A preview and live progress for each step</h3>
-          <p>Before you install an app, furnish shows what it will do. During the install you follow each step and can stop it.</p>
+          <h3><icon name="list-checks" />Preview changes before you install</h3>
+          <p>Expand <strong>Steps</strong> to see the commands and permissions an app needs. Once installation starts, follow progress in <strong>Activity</strong> or stop a running step.</p>
         </div>
         <figure class="window"><img src="images/install-progress.webp" width="2360" height="1520" loading="lazy" alt="An install in progress: a step skipped on this system, then the running step." /></figure>
       </article>
       <article class="feature">
-        <h3><icon name="circle-help" />Recommendations by role</h3>
-        <p>A collection can ask what someone works on, for example software development or design, and recommend the apps for it.</p>
+        <h3><icon name="circle-help" />Find apps for your role</h3>
+        <p>Answer your team’s setup questions to see relevant apps first. For example, designers might see an image editor at the top of the catalog.</p>
         <figure class="window"><img src="images/questions.webp" width="2360" height="1520" loading="lazy" alt="A dialog asking 'What do you work on?' with a dropdown of roles." /></figure>
       </article>
       <article class="feature">
-        <h3><icon name="package" />Kits</h3>
-        <p>A kit installs several apps together, such as the apps a designer needs. Required apps are always included; people choose the optional ones.</p>
+        <h3><icon name="package" />Install a kit</h3>
+        <p>A kit groups apps for a task or role. Review the required apps, select the optional ones you want and install them together.</p>
         <figure class="window"><img src="images/kit.webp" width="2360" height="1520" loading="lazy" alt="The Office kit with its apps, required and optional." /></figure>
       </article>
       <article class="feature">
-        <h3><icon name="refresh-cw" />Automatic updates</h3>
-        <p>furnish installs updates by itself, when the computer isn't busy, so they don't get in the way of work.</p>
+        <h3><icon name="refresh-cw" />Keep apps up to date</h3>
+        <p>Open <strong>Updates</strong> to review new versions. Automatic updates can wait until your device is idle. Required security updates take priority.</p>
         <figure class="window"><img src="images/updates.webp" width="2360" height="1520" loading="lazy" alt="The Updates page with an update available for LibreOffice." /></figure>
       </article>
       <article class="feature">
-        <h3><icon name="history" />An earlier version when an install fails</h3>
-        <p>If installing or updating an app fails, furnish offers the version that last worked and keeps it until the collection changes the app. Administrators decide whether it does.</p>
+        <h3><icon name="history" />Recover from a failed update</h3>
+        <p>Open the failed step in <strong>Activity</strong> and select <strong>Retry</strong> after fixing the issue. If policy allows, you can also return to an earlier version.</p>
         <figure class="window"><img src="images/fallback.webp" width="2360" height="1520" loading="lazy" alt="An app page after a failed install, offering to install the app's version from an earlier date." /></figure>
       </article>
       <article class="feature">
-        <h3><icon name="languages" />In the language people work in</h3>
-        <p>furnish speaks English, German, French, Spanish, Italian, Polish, Portuguese and Dutch. It follows the system's language, and people can switch it on the Collections page. Organizations can set it for everyone.</p>
+        <h3><icon name="languages" />Choose your language</h3>
+        <p>Furnish follows your system language. In <strong>Settings → Language</strong>, choose English, German, French, Spanish, Italian, Polish, Portuguese or Dutch.</p>
         <figure class="window"><img src="images/discover-de.webp" width="2360" height="1520" loading="lazy" alt="The Discover page in German, with recommended apps." /></figure>
       </article>
       </div>
@@ -263,8 +261,8 @@
 
     <section id="how" class="how">
       <div class="section-head">
-        <h2>How an app gets into the catalog</h2>
-        <p>Each app is one file in a git repository, written in <a href="https://learn.microsoft.com/powershell/dsc/overview">DSC</a>, Microsoft's open-source configuration format. furnish keeps a copy of the repository on every computer and keeps it up to date.</p>
+        <h2>Publish an app from Git</h2>
+        <p>Each app definition uses Microsoft’s <a href="https://learn.microsoft.com/powershell/dsc/overview">Desired State Configuration (DSC)</a> format. This example installs GIMP using the package ID for the target operating system.</p>
       </div>
       <div class="split">
         <div class="code-card">
@@ -285,13 +283,13 @@
     <span class="k">condition:</span> <span class="x">"[equals(context().os.family, 'Windows')]"</span>
     <span class="k">properties:</span> { <span class="k">name:</span> <span class="s">GIMP.GIMP.3</span> }</code></pre>
           <ol class="steps">
-            <li>Describe the app: which package to install, with which package manager, on which systems.</li>
-            <li>Push the file to the collection's repository.</li>
-            <li>Everyone with the collection sees the app and can install it with their system's package manager.</li>
+            <li>Add a YAML file under <code>apps/</code>. Use conditions to select the package for each platform.</li>
+            <li>Run <code>furnish check</code>, preview the installation on a test device and push the reviewed change to Git.</li>
+            <li>When devices sync that revision, users see the app in <strong>Discover</strong> on supported platforms. <a href="docs/{{stable-version}}/collections.html">Create a collection</a></li>
           </ol>
         </div>
         <figure class="window">
-          <img src="images/app-detail.webp" width="2360" height="1520" loading="lazy" alt="Thunderbird's page in furnish: description, install button and a preview of the exact command it will run." />
+          <img src="images/app-detail.webp" width="2360" height="1520" loading="lazy" alt="Thunderbird details with an installation preview and the command Furnish will run." />
         </figure>
       </div>
     </section>
@@ -299,7 +297,7 @@
     <section id="install" class="install">
       <div class="section-head">
         <h2><icon name="download" />Install Furnish</h2>
-        <p>Choose your operating system to install Furnish for everyone on this computer.</p>
+        <p>Select your operating system. Choose an all-users installation for a shared device or a per-user installation if you don’t have administrator rights.</p>
       </div>
       <div class="tabs">
         <input type="radio" name="os" id="t-win" checked /><label for="t-win"><icon name="windows" />Windows</label>
@@ -308,21 +306,21 @@
 <div class="panel" id="p-win">
   <h3>Install for all users</h3>
   <p class="download"><a class="button primary" href="https://furnish-self-service.github.io/furnish/stable/furnish-windows.msi"><icon name="download" />Download Windows x64 installer (MSI)</a></p>
-  <p>Run the MSI with administrator rights. It installs the desktop app and CLI for everyone on this computer. Furnish updates itself.</p>
+  <p>Run the MSI as an administrator to install the desktop app and CLI for all users. Furnish can update itself.</p>
   <p>The installer has no publisher certificate. If SmartScreen warns and your organization permits installation, choose <strong>More info → Run anyway</strong>.</p>
-  <details><summary>Without administrator rights: install for my account</summary>
-  <p>Download and run the <a href="https://github.com/furnish-self-service/furnish/releases/download/v{{stable-version}}/furnish_{{stable-version}}_windows-x86_64_user-setup.exe">Windows x64 current-user installer</a>. The desktop app needs WebView2. Run a newer current-user installer to update.</p></details>
+  <details><summary>Install for my account only</summary>
+  <p>Download and run the <a href="https://github.com/furnish-self-service/furnish/releases/download/v{{stable-version}}/furnish_{{stable-version}}_windows-x86_64_user-setup.exe">Windows x64 current-user installer</a>. The desktop app needs WebView2. To update Furnish, run the latest current-user installer.</p></details>
   {{archives-windows}}
 </div>
 <div class="panel" id="p-mac">
   <h3>Install for all users</h3>
   <p class="download"><a class="button primary" href="https://furnish-self-service.github.io/furnish/stable/furnish-macos.dmg"><icon name="download" />Download macOS disk image · Apple silicon</a></p>
-  <p>Open the disk image and drag <strong>furnish.app</strong> into the computer’s Applications folder (<code>/Applications</code>). Furnish updates itself.</p>
-  <p>The app uses ad-hoc signing without Apple notarization. If macOS asks and your organization permits it, allow Furnish under <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>.</p>
-  <details><summary>Without administrator rights: install for my account</summary>
+  <p>Open the disk image and drag <code>furnish.app</code> into <code>/Applications</code>. Launch it from there. Furnish can update itself.</p>
+  <p>Furnish uses an ad hoc signature and has no Apple notarization. If macOS asks and your organization permits it, allow Furnish under <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>.</p>
+  <details><summary>Install for my account only</summary>
   <p>Open the same disk image and drag <strong>furnish.app</strong> into <code>~/Applications</code>. Create the Applications folder in your home directory if needed.</p></details>
   <details><summary>Install with Homebrew</summary>
-  <p>Install the cask with the command below and update with <code>brew upgrade</code>.</p>
+  <p>Install the Homebrew cask. To update it later, run <code>brew upgrade</code>.</p>
 <pre><code>brew install --cask furnish-self-service/tap/furnish</code></pre></details>
   <details><summary>Build from source · Intel Macs</summary>
 <pre><code># needs Xcode's command line tools, Rust and Node.js
@@ -332,7 +330,7 @@ cd furnish/gui &amp;&amp; npm ci &amp;&amp; npm run bundle</code></pre></details
 </div>
 <div class="panel" id="p-linux">
   <h3>Install for all users</h3>
-  <p>Choose your distribution below. On Debian, Ubuntu, Fedora, Enterprise Linux and openSUSE, the Furnish repository delivers updates through your package manager.</p>
+  <p>Use your distribution’s package manager to install Furnish and receive updates. For NixOS, configure the Furnish module in your system flake.</p>
   <details open><summary>Debian, Ubuntu and their derivatives</summary>
 <pre><code>sudo install -d /etc/apt/keyrings
 sudo curl -fsSLo /etc/apt/keyrings/furnish.asc https://furnish-self-service.github.io/furnish/gpg-key.asc
@@ -345,7 +343,7 @@ sudo dnf install furnish     # Enterprise Linux 10: enable EPEL and CRB first</c
 <pre><code>sudo zypper addrepo https://furnish-self-service.github.io/furnish/stable/furnish.repo
 sudo zypper install furnish</code></pre></details>
   <details><summary>Arch Linux and other x86-64 distributions</summary>
-  <p>Install Git and Git LFS with your distribution’s package manager, then download the standalone <a href="https://github.com/furnish-self-service/furnish/releases/download/v{{stable-version}}/furnish-linux-x86_64">Furnish CLI</a>. The release includes a <a href="https://github.com/furnish-self-service/furnish/releases/download/v{{stable-version}}/SHA256SUMS">SHA-256 checksum file</a>. From the directory containing both downloads, run</p>
+  <p>Install Git and Git LFS with your distribution’s package manager, then download the standalone <a href="https://github.com/furnish-self-service/furnish/releases/download/v{{stable-version}}/furnish-linux-x86_64">Furnish CLI</a>. The release includes a <a href="https://github.com/furnish-self-service/furnish/releases/download/v{{stable-version}}/SHA256SUMS">SHA-256 checksum file</a>. Verify the checksum before installing the CLI.</p>
 <pre><code>sha256sum --ignore-missing --check SHA256SUMS &amp;&amp; sudo install -m 755 furnish-linux-x86_64 /usr/local/bin/furnish
 furnish --version</code></pre></details>
   <details><summary>NixOS</summary>
@@ -357,26 +355,30 @@ services.furnish.enable = true;
 # furnish's binary cache; without it, Nix builds furnish from source
 nix.settings.extra-substituters = [ "https://furnish.cachix.org" ];
 nix.settings.extra-trusted-public-keys = [ "furnish.cachix.org-1:2kYBYAHpsUEykPAKjJ9a6IlwDPwjnq565I6cPtASA6k=" ];</code></pre></details>
-  <details><summary>Without administrator rights: install for my account</summary>
-  <p>Download the <a href="https://github.com/furnish-self-service/furnish/releases/download/v{{stable-version}}/furnish_{{stable-version}}_linux-x86_64_user.tar.gz">Linux x86-64 user archive</a>. From the directory containing the download, run:</p>
+  <details><summary>Install for my account only</summary>
+  <p>Download the <a href="https://github.com/furnish-self-service/furnish/releases/download/v{{stable-version}}/furnish_{{stable-version}}_linux-x86_64_user.tar.gz">Linux x86-64 user archive</a>. Run these commands from the download directory.</p>
 <pre><code>mkdir -p -m 700 "$HOME/.local/opt"
 tar -xzf furnish_{{stable-version}}_linux-x86_64_user.tar.gz -C "$HOME/.local/opt"
 "$HOME/.local/opt/furnish/bin/furnish-gui"</code></pre>
-  <p>The archive includes the desktop app and CLI and receives signed updates. Collections need Git and Git LFS. The desktop also needs GTK 3, WebKitGTK 4.1 and Ayatana AppIndicator. <a href="docs/{{stable-version}}/user-install.html#linux-current-user-install">Linux user installation guide</a></p></details>
+  <p>The archive includes the CLI and desktop app. The desktop app verifies signed updates. Install Git and Git LFS for catalog access. The desktop app also requires GTK 3, WebKitGTK 4.1 and Ayatana AppIndicator. <a href="docs/{{stable-version}}/user-install.html#linux-current-user-install">Linux user installation guide</a></p></details>
   {{archives-linux}}
 </div>
-      <p class="then">Then add your organization's furnish address or a collection's git URL on the Collections page. To try furnish, add the example collection: <code>furnish collection add https://github.com/furnish-self-service/self-service-example.git</code>.</p>
+      </div>
+      <div class="then">
+        <p>After installation, open <strong>Collections</strong> and enter your organization’s Furnish address or Git URL. To try Furnish, add the <a href="https://github.com/furnish-self-service/self-service-example">example catalog</a> from a terminal.</p>
+        <pre><code>furnish collection add https://github.com/furnish-self-service/self-service-example.git</code></pre>
+      </div>
     </section>
   </main>
 
   <footer class="site">
     <div class="inner">
-      <span>furnish is <a href="https://github.com/furnish-self-service/furnish/blob/main/LICENSE">MIT licensed</a>.</span>
+      <span>Furnish is <a href="https://github.com/furnish-self-service/furnish/blob/main/LICENSE">MIT licensed</a>.</span>
       <a href="docs/">Docs</a>
       <a href="https://github.com/furnish-self-service/furnish">Source</a>
       <a href="https://github.com/furnish-self-service/self-service-example">Example collection</a>
-      <a href="licenses.html">Open-source licenses in furnish</a>
-      <span>Interface icons: <a href="https://lucide.dev">Lucide</a> (ISC); system logos: <a href="https://simpleicons.org">Simple Icons</a> (CC0). App icons in the screenshots belong to their projects.</span>
+      <a href="licenses.html">Open-source licenses in Furnish</a>
+      <span>Interface icons by <a href="https://lucide.dev">Lucide</a> (ISC). System logos by <a href="https://simpleicons.org">Simple Icons</a> (CC0). App icons in the screenshots belong to their projects.</span>
     </div>
   </footer>
   <script>

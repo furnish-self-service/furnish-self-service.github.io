@@ -5,6 +5,7 @@
 //   FURNISH_main=../furnish node build.mjs   # a local checkout for a ref
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { marked } from 'marked';
+import { posix } from 'node:path';
 import { discover, repository } from './releases.mjs';
 import { verifyPages } from './verify.mjs';
 
@@ -72,7 +73,7 @@ function archiveLinks(os, suffix, arch) {
 
 // The homepage, with the latest version's screenshots.
 const images = `${checkout(latest)}/docs/site/images`;
-writeFileSync(`${out}/index.html`, screenshots(icons(readFileSync('src/index.html', 'utf8').replaceAll('{{stable-version}}', latest.name).replace('{{preview}}', preview('furnish · Self-service app catalog', ''))
+writeFileSync(`${out}/index.html`, screenshots(icons(readFileSync('src/index.html', 'utf8').replaceAll('{{stable-version}}', latest.name).replace('{{preview}}', preview('Furnish · Self-service software for Windows, macOS and Linux', ''))
   .replace('{{archives-windows}}', archiveLinks('Windows', 'windows-x86_64_binaries.zip', 'x64'))
   .replace('{{archives-macos}}', archiveLinks('macOS', 'macos-arm64_binaries.tar.gz', 'Apple silicon'))
   .replace('{{archives-linux}}', archiveLinks('Linux', 'linux-x86_64_binaries.tar.gz', 'x86-64'))), images));
@@ -91,7 +92,15 @@ function includes(body, root, ref) {
     ] ?? (path.endsWith('Caddyfile') ? 'caddyfile' : '');
   return body.replace(/^@include(-md)? (\S+)$/gm, (_, md, path) => {
     const text = readFileSync(`${root}/${path}`, 'utf8').trimEnd();
-    if (md) return text.replace(/^# .*\n+/, '').replace(/^(#+) /gm, '$1# ');
+    if (md) {
+      // The 0.1.0 endpoint guide inlines proxy READMEs. Their file links
+      // resolve relative to the README in the release tree.
+      return text.replace(/^# .*\n+/, '').replace(/^(#+) /gm, '$1# ')
+        .replace(/\]\(([\w.-]+)\)/g, (original, file) =>
+          existsSync(posix.join(root, posix.dirname(path), file))
+            ? `](https://github.com/${repository}/blob/${ref}/${posix.dirname(path)}/${file})`
+            : original);
+    }
     const fence = text.includes('```') ? '~~~~' : '```';
     const link = `https://github.com/furnish-self-service/furnish/blob/${ref}/${path}`;
     const block = `${fence}${language(path)}\n${text}\n${fence}`;
@@ -114,6 +123,9 @@ const trees = versions.map(version => {
         const original = 'follow the stable channel once v0.1.0 is published';
         if (!text.includes(original)) throw new Error(`Missing v0.1.0 release timing in ${file}`);
         text = text.replace(original, 'follow the stable channel');
+      }
+      if (version.ref === 'v0.1.0' && file === 'admins.md') {
+        text = text.replaceAll('collections.md#furnishnixos', 'collections.md#furnish-nixos');
       }
       const [, front, body] = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? [];
       if (!front) throw new Error(`${dir}/${file}: needs front matter with title and order`);
@@ -148,7 +160,7 @@ for (const { version, dir, pages } of trees) {
       .parse(page.body)
       .replace(/href="([a-z0-9-]+)\.md(#[^"]*)?"/g, 'href="$1.html$2"')
       // Anchors for links like admins.md#reports: the heading's text, lowercase, words joined by "-".
-      .replace(/<h([23])>(.*?)<\/h\1>/g, (_, level, inner) => {
+      .replace(/<h([234])>(.*?)<\/h\1>/g, (_, level, inner) => {
         const id = sectionId(inner);
         return `<h${level} id="${id}">${inner}</h${level}>`;
       });
@@ -160,6 +172,10 @@ for (const { version, dir, pages } of trees) {
     // Bookmarks into the former single-page guides follow their section to its new page.
     const moved = {};
     for (const child of pages.filter(p => p.previous === page.slug)) {
+      // Keep old section links working after a guide splits or a heading changes.
+      for (const [, id] of child.body.matchAll(/<a id="([a-z0-9-]+)"><\/a>/g)) {
+        moved[id] = child.slug + '.html#' + id;
+      }
       const headings = marked.parse(child.body).matchAll(/<h[23]>(.*?)<\/h[23]>/g);
       for (const [, heading] of headings) {
         const id = sectionId(heading);
@@ -188,7 +204,7 @@ for (const { version, dir, pages } of trees) {
       : '';
     const html = template
       .replaceAll('{{title}}', page.title)
-      .replace('{{preview}}', () => preview(`${page.title} · furnish docs`, `docs/${version.name}/${page.slug}.html`))
+      .replace('{{preview}}', () => preview(`${page.title} · Furnish docs`, `docs/${version.name}/${page.slug}.html`))
       .replace('{{nav}}', nav)
       .replace('{{versions}}', options)
       .replace('{{bookmarks}}', bookmarks)
@@ -198,10 +214,20 @@ for (const { version, dir, pages } of trees) {
   }
 }
 const first = `docs/${latest.name}/index.html`;
-writeFileSync(`${out}/docs/index.html`, `<!doctype html><meta charset="utf-8">${preview('furnish docs', first)}<meta http-equiv="refresh" content="0; url=${latest.name}/index.html"><link rel="canonical" href="/${first}"><a href="${latest.name}/index.html">Docs</a>`);
-for (const [, page, anchor] of readFileSync(`${out}/index.html`, 'utf8').matchAll(/href="(docs\/[^"#]+\.html)#([^"]+)"/g)) {
-  if (!readFileSync(`${out}/${page}`, 'utf8').includes(`id="${anchor}"`)) {
-    throw new Error(`Homepage links to missing heading ${page}#${anchor}`);
+writeFileSync(`${out}/docs/index.html`, `<!doctype html><meta charset="utf-8">${preview('Furnish docs', first)}<meta http-equiv="refresh" content="0; url=${latest.name}/index.html"><link rel="canonical" href="/${first}"><a href="${latest.name}/index.html">Docs</a>`);
+// Check every local destination, including version switches and deep links.
+const pages = ['index.html', 'docs/index.html', ...trees.flatMap(tree =>
+  tree.pages.map(page => `docs/${tree.version.name}/${page.slug}.html`))];
+const html = new Map(pages.map(page => [page, readFileSync(`${out}/${page}`, 'utf8')]));
+for (const [page, content] of html) {
+  for (const [, link] of content.matchAll(/(?:href|src|<option value)="([^"]+)"/g)) {
+    const target = new URL(link, `https://site.invalid/${page}`);
+    if (target.origin !== 'https://site.invalid') continue;
+    const dest = target.pathname.slice(1) + (target.pathname.endsWith('/') ? 'index.html' : '');
+    if (!existsSync(`${out}/${dest}`)) throw new Error(`${page} links to missing file ${link}`);
+    if (target.hash && html.has(dest) && !html.get(dest).includes(`id="${target.hash.slice(1)}"`)) {
+      throw new Error(`${page} links to missing section ${link}`);
+    }
   }
 }
 const read = path => readFileSync(`${out}/${path}`, 'utf8');

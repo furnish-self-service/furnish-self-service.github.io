@@ -25,9 +25,9 @@ export function versionsFor(current, releases, pins) {
     if (compare(name, current) <= 0) versions.set(name, { name, ref: release.tag_name });
   }
   versions.set(current, { name: current, ref: 'v' + current });
-  // Keep editorial revisions for historical guides, including the 0.2.0 split.
+  // Editorial pins select a guide revision, never the promoted release or its assets.
   for (const pin of pins) {
-    if (pin.name !== 'alpha' && compare(pin.name, current) < 0) versions.set(pin.name, pin);
+    if (pin.name !== 'alpha' && compare(pin.name, current) <= 0) versions.set(pin.name, pin);
   }
   const ordered = [...versions.values()].sort((a, b) => compare(b.name, a.name));
   return [

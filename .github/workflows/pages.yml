@@ -37,7 +37,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           EXPECTED_VERSION: ${{ inputs.expected_version }}
         run: node prepare.mjs ${{ github.event.schedule == '7,22,37,52 * * * *' && '--poll' || '' }}
-      - name: Check out the selected guides and build
+      - name: Test release selection and check out the guides
         if: steps.plan.outputs.version
         run: |
           npm ci
@@ -52,7 +52,12 @@ jobs:
             git -C "$dir" fetch -q --depth 1 https://github.com/furnish-self-service/furnish.git "$ref"
             git -C "$dir" checkout -q --detach FETCH_HEAD
           done
-          npm run build -- furnish/site.json
+      - name: Check the homepage and guide template with Vale
+        if: steps.plan.outputs.version
+        run: furnish/main/scripts/check-prose.sh README.md src/*.html
+      - name: Render and validate downloads
+        if: steps.plan.outputs.version
+        run: npm run build -- furnish/site.json
       - uses: actions/upload-pages-artifact@v5
         if: steps.plan.outputs.version && github.event_name != 'pull_request'
         with:

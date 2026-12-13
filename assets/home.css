@@ -1,6 +1,6 @@
 /* The homepage. Shared tokens and components are in site.css. */
 :root {
-  /* Marks what only large organizations need; the rest of the page uses furnish's teal. */
+  /* Marks optional integrations for managed devices; the rest of the page uses furnish's teal. */
   --amber: #a5660f;
   --amber-soft: #fbecd2;
 }
@@ -309,8 +309,7 @@ section {
   }
 }
 
-/* "It runs on the systems you already have": a switch between the two sizes, and the systems
-   around furnish. Plain CSS: the radio buttons decide, through :has(), what is highlighted. */
+/* Highlight the integrations for the selected deployment model. */
 .sizes {
   display: inline-flex;
   gap: 0.25rem;
@@ -461,7 +460,7 @@ section {
   display: none;
 }
 
-/* The two paths: small teams and large organizations. */
+/* Team setup and IT deployment. */
 .eyebrow {
   display: flex;
   align-items: center;
