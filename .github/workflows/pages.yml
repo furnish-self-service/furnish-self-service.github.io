@@ -1,50 +1,83 @@
 name: Website
 
-# The homepage and the docs of each furnish version in versions.json. Daily as well, so docs
-# changes on furnish's main branch reach the site without a push here.
 on:
   push:
     branches: [main]
+  pull_request:
   schedule:
+    # Lightweight promotion checks, plus a full daily rebuild for main's docs.
+    - cron: '7,22,37,52 * * * *'
     - cron: '17 3 * * *'
   workflow_dispatch:
+    inputs:
+      expected_version:
+        description: Stable version just promoted by Furnish (optional)
+        type: string
+        required: false
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-concurrency: pages
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Check out each furnish version
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Resolve verified stable releases
+        id: plan
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+        run: node prepare.mjs ${{ github.event.schedule == '7,22,37,52 * * * *' && '--poll' || '' }}
+      - name: Check out the selected guides and build
+        if: steps.plan.outputs.version
         run: |
-          for ref in $(jq -r '.[].ref' versions.json); do
+          npm ci
+          npm test
+          jq -r '.versions[].ref' furnish/site.json | while read -r ref; do
             dir="furnish/$ref"
             git init -q "$dir"
+            case "$ref" in
+              v*) ref="refs/tags/$ref" ;;
+              main) ref="refs/heads/main" ;;
+            esac
             git -C "$dir" fetch -q --depth 1 https://github.com/furnish-self-service/furnish.git "$ref"
             git -C "$dir" checkout -q --detach FETCH_HEAD
           done
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm ci && npm run build
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+          npm run build -- furnish/site.json
       - uses: actions/upload-pages-artifact@v5
+        if: steps.plan.outputs.version && github.event_name != 'pull_request'
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.version && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v6
       - id: deploy
         uses: actions/deploy-pages@v5
+      - name: Verify the public homepage, downloads and default documentation
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          node --input-type=module <<'JS'
+          import { verifyLive } from './verify.mjs';
+          if (!await verifyLive(process.env.VERSION, 45)) process.exitCode = 1;
+          JS

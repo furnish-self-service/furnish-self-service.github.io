@@ -1,12 +1,15 @@
 // Builds the website into dist/: the homepage (src/index.html) and the docs of each furnish
-// version (docs/site/*.md in that version's checkout, see versions.json).
+// version (docs/site/*.md in each checkout selected by releases.mjs).
 //
 //   node build.mjs                 # checkouts in ./furnish/<ref> (CI clones them there)
 //   FURNISH_main=../furnish node build.mjs   # a local checkout for a ref
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { marked } from 'marked';
+import { discover, repository } from './releases.mjs';
+import { verifyPages } from './verify.mjs';
 
-const versions = JSON.parse(readFileSync('versions.json', 'utf8'));
+// CI passes the release snapshot used to select the checkouts.
+const { versions, stable } = process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : await discover();
 const latest = versions[0];
 const checkout = (v) => process.env[`FURNISH_${v.ref}`] ?? `furnish/${v.ref}`;
 const out = 'dist';
@@ -58,29 +61,12 @@ function screenshots(html, dir) {
 }
 
 // Resolve existing assets at build time so downloads also work without client-side JavaScript.
-const repository = 'furnish-self-service/furnish';
-async function releases(path) {
-  const headers = process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {};
-  try {
-    const response = await fetch(`https://api.github.com/repos/${repository}/releases${path}`, { headers, signal: AbortSignal.timeout(15000) });
-    if (response.status === 404 && path === '/latest') return null;
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return await response.json();
-  } catch (error) {
-    console.warn(`Could not list release assets (${path}): ${error.message}`);
-    return null;
-  }
-}
-const stable = await releases('/latest');
 function archiveLinks(os, suffix, arch) {
-  const version = stable?.tag_name?.slice(1);
+  const version = latest.name;
   const filename = `furnish_${version}_${suffix}`;
-  let download = `<a href="https://github.com/${repository}/releases/latest">Browse release assets</a> for files ending in <code>${suffix}</code>.`;
-  if (version && /^\d+\.\d+\.\d+$/.test(version) && stable.assets.some(asset => asset.name === filename)) {
-    const base = `https://github.com/${repository}/releases/download/${stable.tag_name}`;
-    const checksum = stable.assets.some(asset => asset.name === 'SHA256SUMS') ? ` · <a href="${base}/SHA256SUMS">SHA-256 checksums</a>` : '';
-    download = `<a href="${base}/${filename}">${os} ${arch} · ${filename.endsWith('.zip') ? 'ZIP' : 'tar.gz'}</a> · ${version}${checksum}`;
-  }
+  const base = `https://github.com/${repository}/releases/download/v${version}`;
+  const checksum = `<a href="${base}/SHA256SUMS">SHA-256 checksums</a>`;
+  const download = `<a href="${base}/${filename}">${os} ${arch} · ${filename.endsWith('.zip') ? 'ZIP' : 'tar.gz'}</a> · ${version} · ${checksum}`;
   return `<details><summary>Binary archives for packagers · ${arch}</summary><p>CLI and desktop executables for creating your own package. Supply the runtime dependencies and manage updates in your package.</p><p>${download}</p></details>`;
 }
 
@@ -217,5 +203,10 @@ for (const [, page, anchor] of readFileSync(`${out}/index.html`, 'utf8').matchAl
   if (!readFileSync(`${out}/${page}`, 'utf8').includes(`id="${anchor}"`)) {
     throw new Error(`Homepage links to missing heading ${page}#${anchor}`);
   }
+}
+const read = path => readFileSync(`${out}/${path}`, 'utf8');
+verifyPages(latest.name, read('index.html'), read('docs/index.html'), read(first));
+for (const [, asset] of read('index.html').matchAll(/href="[^"]+\/releases\/download\/[^/]+\/([^"]+)"/g)) {
+  if (!stable.assets.some(item => item.name === asset)) throw new Error(`Missing release asset: ${asset}`);
 }
 console.log(`built ${out}/: homepage, docs for ${versions.map((v) => v.name).join(', ')}`);

@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "test": "node --test releases.test.mjs"
   },
   "dependencies": {
     "marked": "18.2.0"
