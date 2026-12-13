@@ -20,7 +20,7 @@ The screenshots are made with `docs/screenshots/run.sh` in the Furnish repositor
 
 ## Editing the website
 
-Use the [Furnish writing guide](https://github.com/furnish-self-service/furnish/blob/main/docs/writing.md) for product terms, audience research and examples. Run `furnish/main/scripts/check-prose.sh README.md src/*.html` with the main checkout in place. The Website workflow runs the same Vale check before rendering.
+Use the [Furnish writing guide](https://github.com/furnish-self-service/furnish/blob/main/docs/writing.md) for product terms, audience research and examples. The Website workflow pins the Vale script and rules to the reviewed Furnish commit in `VALE_REF`, independently of the alpha guides. To reproduce the check locally, set `VALE_REF` to that SHA, check it out in `furnish/$VALE_REF` and run `bash "furnish/$VALE_REF/scripts/check-prose.sh" README.md src/*.html`. Update the pin when adopting changes to the writing rules.
 
 To publish a documentation correction between releases, add the released version and the reviewed commit SHA to `versions.json`. Check the guide against that release. A documentation pin changes only that version’s guide source and screenshots. GitHub still selects the current release and its downloads.
 

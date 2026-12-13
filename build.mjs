@@ -5,7 +5,7 @@
 //   FURNISH_main=../furnish node build.mjs   # a local checkout for a ref
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { marked } from 'marked';
-import { posix } from 'node:path';
+import { checkLinks, movedSections, rewriteFileLinks, sectionId } from './links.mjs';
 import { discover, repository } from './releases.mjs';
 import { verifyPages } from './verify.mjs';
 
@@ -95,11 +95,8 @@ function includes(body, root, ref) {
     if (md) {
       // The 0.1.0 endpoint guide inlines proxy READMEs. Their file links
       // resolve relative to the README in the release tree.
-      return text.replace(/^# .*\n+/, '').replace(/^(#+) /gm, '$1# ')
-        .replace(/\]\(([\w.-]+)\)/g, (original, file) =>
-          existsSync(posix.join(root, posix.dirname(path), file))
-            ? `](https://github.com/${repository}/blob/${ref}/${posix.dirname(path)}/${file})`
-            : original);
+      const body = text.replace(/^# .*\n+/, '').replace(/^(#+) /gm, '$1# ');
+      return rewriteFileLinks(body, root, ref, path);
     }
     const fence = text.includes('```') ? '~~~~' : '```';
     const link = `https://github.com/furnish-self-service/furnish/blob/${ref}/${path}`;
@@ -136,10 +133,6 @@ const trees = versions.map(version => {
   return { version, dir, pages };
 });
 
-function sectionId(inner) {
-  return inner.replace(/<[^>]+>/g, '').toLowerCase().replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
-
 for (const { version, dir, pages } of trees) {
   const target = `${out}/docs/${version.name}`;
   mkdirSync(target, { recursive: true });
@@ -170,23 +163,17 @@ for (const { version, dir, pages } of trees) {
       .map(([, level, id, inner]) => `<li class="h${level}"><a href="#${id}">${inner.replace(/<(?!\/?code)[^>]+>/g, '')}</a></li>`)
       .join('')}</ul></div></nav>`;
     // Bookmarks into the former single-page guides follow their section to its new page.
-    const moved = {};
-    for (const child of pages.filter(p => p.previous === page.slug)) {
-      // Keep old section links working after a guide splits or a heading changes.
-      for (const [, id] of child.body.matchAll(/<a id="([a-z0-9-]+)"><\/a>/g)) {
-        moved[id] = child.slug + '.html#' + id;
-      }
-      const headings = marked.parse(child.body).matchAll(/<h[23]>(.*?)<\/h[23]>/g);
-      for (const [, heading] of headings) {
-        const id = sectionId(heading);
-        moved[id] = child.slug + '.html#' + id;
-      }
-    }
+    const moved = movedSections(pages, page.slug);
     if (page.slug === 'index' && pages.some(p => p.slug === 'furnish-updates')) {
       moved['switching-from-alpha-to-stable'] = 'furnish-updates.html#switching-from-alpha-to-stable';
     }
     if (page.slug === 'endpoint' && pages.some(p => p.slug === 'endpoint-access')) {
       const configs = `https://github.com/${repository}/tree/${version.ref}/packaging/endpoint`;
+      const reports = readFileSync(`${checkout(version)}/packaging/endpoint/reports/README.md`, 'utf8');
+      const aliases = { 'the-idp-39-s-signing-key': 'the-idps-signing-key' };
+      if (reports.includes('## Use an existing logging platform')) {
+        aliases['another-log-system'] = 'use-an-existing-logging-platform';
+      }
       for (const [proxy, anchors] of Object.entries({
         caddy: ['add-a-collection'], nginx: ['notes'], traefik: ['how-the-checks-map-to-traefik', 'limits-of-this-variant'],
         envoy: ['how-it-differs-from-caddy'], haproxy: ['the-idp-39-s-signing-key'],
@@ -194,7 +181,7 @@ for (const { version, dir, pages } of trees) {
       })) {
         if (proxy !== 'reports') moved[proxy] = configs + '/' + proxy;
         for (const anchor of anchors) {
-          const fragment = anchor === 'the-idp-39-s-signing-key' ? 'the-idps-signing-key' : anchor;
+          const fragment = aliases[anchor] ?? anchor;
           moved[anchor] = configs + '/' + proxy + '#' + fragment;
         }
       }
@@ -218,18 +205,7 @@ writeFileSync(`${out}/docs/index.html`, `<!doctype html><meta charset="utf-8">${
 // Check every local destination, including version switches and deep links.
 const pages = ['index.html', 'docs/index.html', ...trees.flatMap(tree =>
   tree.pages.map(page => `docs/${tree.version.name}/${page.slug}.html`))];
-const html = new Map(pages.map(page => [page, readFileSync(`${out}/${page}`, 'utf8')]));
-for (const [page, content] of html) {
-  for (const [, link] of content.matchAll(/(?:href|src|<option value)="([^"]+)"/g)) {
-    const target = new URL(link, `https://site.invalid/${page}`);
-    if (target.origin !== 'https://site.invalid') continue;
-    const dest = target.pathname.slice(1) + (target.pathname.endsWith('/') ? 'index.html' : '');
-    if (!existsSync(`${out}/${dest}`)) throw new Error(`${page} links to missing file ${link}`);
-    if (target.hash && html.has(dest) && !html.get(dest).includes(`id="${target.hash.slice(1)}"`)) {
-      throw new Error(`${page} links to missing section ${link}`);
-    }
-  }
-}
+checkLinks(out, pages);
 const read = path => readFileSync(`${out}/${path}`, 'utf8');
 verifyPages(latest.name, read('index.html'), read('docs/index.html'), read(first));
 for (const [, asset] of read('index.html').matchAll(/href="[^"]+\/releases\/download\/[^/]+\/([^"]+)"/g)) {

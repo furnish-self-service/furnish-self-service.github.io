@@ -24,6 +24,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      VALE_REF: e0b263355f2c2200c9b7285a580a02c76cba1d09
     outputs:
       version: ${{ steps.plan.outputs.version }}
     steps:
@@ -42,7 +44,7 @@ jobs:
         run: |
           npm ci
           npm test
-          jq -r '.versions[].ref' furnish/site.json | while read -r ref; do
+          jq -r --arg vale "$VALE_REF" '[.versions[].ref, $vale] | unique[]' furnish/site.json | while read -r ref; do
             dir="furnish/$ref"
             git init -q "$dir"
             case "$ref" in
@@ -54,7 +56,7 @@ jobs:
           done
       - name: Check the homepage and guide template with Vale
         if: steps.plan.outputs.version
-        run: furnish/main/scripts/check-prose.sh README.md src/*.html
+        run: bash "furnish/$VALE_REF/scripts/check-prose.sh" README.md src/*.html
       - name: Render and validate downloads
         if: steps.plan.outputs.version
         run: npm run build -- furnish/site.json
